@@ -1,0 +1,18 @@
+import json
+from tests.test_icd_contract import REQUIRED_KEYS
+
+
+def test_tvc_icd_bridge_sample_frame():
+    # Mirrors emit_icd_v1_packet("tvc-gimbal-01", ...) in tvc-gimbal-testbed/firmware/tvc_icd_bridge.h
+    sample_line = '{"ts_ms":12450,"node_id":"tvc-gimbal-01","ax_g":0.120,"ay_g":-0.045,"az_g":1.002,"temp_c":34.50,"bus_v":12.420,"rpm":0}'
+    pkt = json.loads(sample_line)
+
+    assert set(pkt.keys()) == REQUIRED_KEYS
+    assert pkt["node_id"] == "tvc-gimbal-01"
+    assert isinstance(pkt["ts_ms"], int) and pkt["ts_ms"] >= 0
+    assert -16.0 <= pkt["ax_g"] <= 16.0
+    assert -16.0 <= pkt["ay_g"] <= 16.0
+    assert -16.0 <= pkt["az_g"] <= 16.0
+    assert -40.0 <= pkt["temp_c"] <= 150.0
+    assert 0.0 <= pkt["bus_v"] <= 24.0
+    assert isinstance(pkt["rpm"], int) and pkt["rpm"] >= 0
