@@ -1,14 +1,36 @@
 # Campus Telemetry & Anomaly-Detection DAQ
 
-Collaborative student engineering telemetry platform built by the Dallas College AI Club. Streams 10 Hz sensor telemetry (IMU, thermal, bus voltage, RPM) using a locked JSON Interface Control Document (`ICD.md`), logs data for real-time anomaly detection, and displays live metrics on a local pit dashboard.
+![Campus DAQ CI](https://github.com/ilex-dallascollege-travis/campus-telemetry-daq/actions/workflows/ci.yml/badge.svg)
 
-## Architecture & Team Ownership
-- **Systems Lead:** ICD v1.0 governance, repo/PR reviews, hardware integration, field deployment.
-- **Edge Node (`edge/`):** ESP32/RPi sensor acquisition emitting ICD v1.0 NDJSON packets.
-- **Ingestion & ML (`ingestion/`):** SQLite/CSV logger + rolling Z-score anomaly detector.
-- **Pit Dashboard (`dashboard/`):** Local web UI for real-time telemetry and anomaly alerts.
-- **QA & Simulation (`sim/`):** Synthetic stream generator (`sim/mock_stream.py`) with injected thermal/vibration spikes for hardware-free testing.
+Modular, real-time Data Acquisition (DAQ) and anomaly-detection platform engineered by the **Dallas College AI Club**. Streams 10 Hz sensor telemetry (3-axis IMU, thermal, bus voltage, RPM) over a locked JSON Interface Control Document (`ICD.md`), logs mission data for live 3-sigma anomaly detection, and displays real-time health metrics on a local pit dashboard.
+
+## System Architecture
+
+    [Physical Rig] --(I2C/ADC)--> [edge/ ESP32 Node]
+                                         |
+                          10 Hz NDJSON (Serial / UDP)
+                                         v
+                              [ingestion/ Python + ML]
+                               |-- SQLite / CSV Mission Log
+                               |-- Rolling Z-Score Anomaly Engine
+                                         |
+                                         v
+                              [dashboard/ Live Pit UI]
+
+## Subsystem Ownership & Sprint Status
+
+| Subsystem | Directory | Owner | Status |
+| :--- | :--- | :--- | :--- |
+| **Systems & ICD Governance** | `ICD.md` | Systems Lead (Ilex Travis) | Locked (v1.0) |
+| **QA & Mock Telemetry** | `sim/` | Officer 4 | Active (`mock_stream.py`) |
+| **Edge Sensor Node** | `edge/` | Officer 1 | Ready for Branch |
+| **Ingestion & ML Pipeline** | `ingestion/` | Officer 2 | Ready for Branch |
+| **Live Pit Dashboard** | `dashboard/` | Officer 3 | Ready for Branch |
 
 ## Quick Start (Hardware-Free Simulation)
 
+    pip install -r requirements.txt
     python sim/mock_stream.py
+
+## Contributing
+See `CONTRIBUTING.md` for branch naming, PR templates, and ICD compliance rules.
