@@ -1,5 +1,18 @@
+import importlib.util
 import json
-from tests.test_icd_contract import REQUIRED_KEYS
+from pathlib import Path
+
+
+def _load_required_keys():
+    contract_path = Path(__file__).resolve().parent / "test_icd_contract.py"
+    spec = importlib.util.spec_from_file_location("test_icd_contract", contract_path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod.REQUIRED_KEYS
+
+
+REQUIRED_KEYS = _load_required_keys()
 
 
 def test_tvc_icd_bridge_sample_frame():
